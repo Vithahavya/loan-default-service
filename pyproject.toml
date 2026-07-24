@@ -1,0 +1,65 @@
+[project]
+name = "loan-default-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.139.0",
+    "pandas>=3.0.3",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.2",
+    "scikit-learn>=1.9.0",
+    "uvicorn>=0.51.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "ruff>=0.15.21",
+]
+
+[tool.ruff]
+# Set the maximum line length for both linting and formatting
+line-length = 88
+
+# Target a specific Python version (e.g., "py310", "py311", "py312")
+target-version = "py314"
+
+[tool.ruff.lint]
+# Select specific rules or rule prefixes to enable
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort (import sorting)
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+]
+
+# Explicitly ignore specific rule codes if needed
+ignore = [
+    "E501", # Optional: Ignore line-length violations (let formatter handle it)
+]
+
+[tool.mypy]
+python_version = "3.14"
+
+warn_unused_configs = true
+
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
